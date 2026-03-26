@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swift CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="loading-bar" id="loading-bar"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-inner">
+      <div class="logo-icon">⚡</div>
+      <div>
+        <h1>Swift CRM</h1>
+        <span>Lead Management</span>
+      </div>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section-label">Menu</div>
+    <div class="nav-item active" id="nav-dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" id="nav-leads">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      All Leads
+      <span class="nav-badge" id="nav-leads-count">0</span>
+    </div>
+    <div class="nav-item" id="nav-pipeline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      Pipeline
+    </div>
+    <div class="nav-item" id="nav-appointments">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Appointments
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="avatar">F</div>
+      <div class="user-info">
+        <div class="name">Farhaan</div>
+        <div class="role">Admin</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="page-title" id="page-title">Dashboard</span>
+      <span id="connection-badge" class="badge-live">Live</span>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-ghost" id="refresh-btn">
+        <span>↻</span> Refresh
+      </button>
+      <button class="btn btn-primary" id="view-all-btn">
+        View All Leads →
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div id="view-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card green">
+          <div class="stat-icon">👥</div>
+          <div class="label">Total Leads</div>
+          <div class="value" id="stat-total">—</div>
+          <div class="sub">from Supabase</div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-icon">🆕</div>
+          <div class="label">New Leads</div>
+          <div class="value" id="stat-new">—</div>
+          <div class="sub">awaiting contact</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon">📅</div>
+          <div class="label">Appt. Booked</div>
+          <div class="value" id="stat-booked">—</div>
+          <div class="sub">scheduled</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">🏆</div>
+          <div class="label">Closed Won</div>
+          <div class="value" id="stat-won">—</div>
+          <div class="sub">converted</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div>
+          <div class="dash-card" style="margin-bottom:16px">
+            <div class="dash-card-title">Pipeline Overview</div>
+            <div class="pipeline-bar" id="pipeline-bar"></div>
+            <div class="pipeline-legend" id="pipeline-legend"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-title">Leads by City</div>
+            <div class="city-section">
+              <div class="city-row">
+                <div class="city-label"><span>Montréal</span><span id="mtl-count">0</span></div>
+                <div class="city-bar"><div class="city-bar-fill" id="mtl-bar" style="background:linear-gradient(90deg,#3b82f6,#60a5fa);width:0%"></div></div>
+              </div>
+              <div class="city-row">
+                <div class="city-label"><span>North Shore</span><span id="ns-count">0</span></div>
+                <div class="city-bar"><div class="city-bar-fill" id="ns-bar" style="background:linear-gradient(90deg,#8b5cf6,#a78bfa);width:0%"></div></div>
+              </div>
+              <div class="city-row" style="margin-bottom:0">
+                <div class="city-label"><span>Other</span><span id="other-count">0</span></div>
+                <div class="city-bar"><div class="city-bar-fill" id="other-bar" style="background:linear-gradient(90deg,#94a3b8,#cbd5e1);width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-title">Recent Activity</div>
+          <div id="activity-feed"><div class="empty-state"><div class="icon">📭</div><p>No leads yet</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL LEADS -->
+    <div id="view-leads" class="view-hidden">
+      <div class="filters">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search leads..." id="search-input">
+        </div>
+        <select class="filter-select" id="filter-city">
+          <option value="">All Cities</option>
+          <option value="Montreal">Montréal</option>
+          <option value="North Shore">North Shore</option>
+        </select>
+        <select class="filter-select" id="filter-status">
+          <option value="">All Statuses</option>
+          <option value="New Lead">New Lead</option>
+          <option value="VM/Callback">VM/Callback</option>
+          <option value="Appointment Booked">Appointment Booked</option>
+          <option value="Quote Sent">Quote Sent</option>
+          <option value="Closed Won">Closed Won</option>
+          <option value="Lost">Lost</option>
+        </select>
+        <div class="view-tabs">
+          <div class="view-tab active" id="vtab-table">Table</div>
+          <div class="view-tab" id="vtab-kanban">Kanban</div>
+        </div>
+      </div>
+      <div id="table-view">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lead</th><th>City</th><th>Status</th><th>Homeowner</th><th>Timing</th><th>Campaign</th><th>Added</th></tr></thead>
+            <tbody id="leads-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="kanban-sub-view" class="view-hidden">
+        <div class="kanban" id="kanban-board"></div>
+      </div>
+    </div>
+
+    <!-- PIPELINE -->
+    <div id="view-pipeline" class="view-hidden">
+      <div class="filters" style="margin-bottom:18px;">
+        <select class="filter-select" id="pipe-city">
+          <option value="">All Cities</option>
+          <option value="Montreal">Montréal</option>
+          <option value="North Shore">North Shore</option>
+        </select>
+      </div>
+      <div class="kanban" id="kanban-main"></div>
+    </div>
+
+    <!-- APPOINTMENTS -->
+    <div id="view-appointments" class="view-hidden">
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="stat-card blue"><div class="stat-icon">📅</div><div class="label">Booked</div><div class="value" id="appt-count">—</div><div class="sub">appointments total</div></div>
+        <div class="stat-card green"><div class="stat-icon">🏠</div><div class="label">Homeowners</div><div class="value" id="appt-home">—</div><div class="sub">of booked leads</div></div>
+        <div class="stat-card yellow"><div class="stat-icon">⏱️</div><div class="label">Avg. Timing</div><div class="value" style="font-size:18px;letter-spacing:-0.5px" id="appt-timing">—</div><div class="sub">most common</div></div>
+      </div>
+      <div class="table-wrap" style="margin-top:20px;">
+        <table>
+          <thead><tr><th>Lead</th><th>City</th><th>Phone</th><th>Campaign</th><th>Notes</th><th>Added</th></tr></thead>
+          <tbody id="appt-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- LEAD PANEL -->
+<div class="panel-overlay" id="panel-overlay">
+  <div class="panel-backdrop" id="panel-backdrop"></div>
+  <div class="side-panel">
+    <div class="panel-header">
+      <div>
+        <div class="panel-name" id="panel-name">—</div>
+        <div id="panel-city-badge"></div>
+      </div>
+      <button class="panel-close" id="panel-close-btn">×</button>
+    </div>
+    <div class="panel-body">
+      <div class="panel-section">
+        <div class="panel-section-title">Contact Info</div>
+        <div class="detail-grid">
+          <div class="detail-item"><div class="di-label">Phone</div><div class="di-value" id="panel-phone">—</div></div>
+          <div class="detail-item"><div class="di-label">Email</div><div class="di-value" id="panel-email">—</div></div>
+          <div class="detail-item"><div class="di-label">Homeowner</div><div class="di-value" id="panel-homeowner">—</div></div>
+          <div class="detail-item"><div class="di-label">Timing</div><div class="di-value" id="panel-timing">—</div></div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Pipeline Status</div>
+        <div class="status-selector" id="status-selector"></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Campaign</div>
+        <div class="campaign-info" id="panel-campaign"></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Notes</div>
+        <textarea class="notes-area" id="panel-notes" placeholder="Add call notes, follow-up info..."></textarea>
+      </div>
+    </div>
+    <div class="panel-footer">
+      <button class="btn btn-primary" style="flex:1" id="save-btn">Save Changes</button>
+      <button class="btn btn-ghost" id="panel-cancel-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
